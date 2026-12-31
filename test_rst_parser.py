@@ -59,3 +59,12 @@ def test_short_rst():
 
     assert changelog.versions == ['1.0']
     assert changelog.issues == [1234]
+
+
+def test_post_release():
+    changelog = loads('2.7.0.post1 (2022-07-07)\n'
+                      '------------------------\n'
+                      '* Fix a packaging issue [#42]\n')
+
+    assert changelog.warnings == []
+    assert changelog.versions_for_issue(42) == ['2.7.0.post1']
